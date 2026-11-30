@@ -74,6 +74,9 @@
           <div id="container">
             <p>Test 4</p>
           </div>
+          <UserRatingGroup>
+            
+          </UserRatingGroup>
         </IonContent>
       </IonPage>
     </IonTab>
@@ -98,6 +101,7 @@
 </template>
 
 <script setup lang="ts">
+import UserRatingGroup from '@/components/UserRatingGroup.vue';
 import {
   IonContent,
   IonHeader,
@@ -108,12 +112,7 @@ import {
   IonTabBar,
   IonTabButton,
   IonTitle,
-  IonToolbar,
-  IonButton,
-  IonGrid,
-  IonCol,
-  IonInput,
-  IonRow 
+  IonToolbar
 } from '@ionic/vue';
 import { settingsOutline, homeOutline, globeOutline, people} from 'ionicons/icons';
 </script>
