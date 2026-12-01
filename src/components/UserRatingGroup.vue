@@ -2,6 +2,13 @@
 import { IonCheckbox, IonItem } from '@ionic/vue';
 import { ref } from 'vue';
 
+defineProps({
+    color: {
+        type: String,
+        default: 'bad'
+    }
+})
+
 interface Rating {
     id: number;
     name: string;
@@ -42,8 +49,9 @@ ratings.value.forEach(rating => {
 </script>
 
 <template>
-    <div class="container">
-        <IonItem v-for="value in ratings.values()" v-bind:key="value.id" :class="{ 'checked-item': isRatingActive[value.id] }">
+    <div class="container" :class="color">
+        <IonItem v-for="value in ratings.values()" v-bind:key="value.id" class="color"
+            :class="{ 'checked-item': isRatingActive[value.id] }">
             <IonCheckbox v-model="isRatingActive[value.id]" :value="isRatingActive[value.id]">
                 {{ value.name }}
             </IonCheckbox>
@@ -57,14 +65,34 @@ ion-item {
     margin: 0.5rem;
     border-radius: 0.5rem;
     --inner-border-width: 0;
-    --ion-item-background: rgba(255, 193, 193, 100);
     --justify-content: center;
 }
 
-ion-item.checked-item {
-    --ion-item-background: green;
+/*------------------------------------*/
+/*Unchecked*/
+.container.good ion-item.color {
+    --background: #f7f8f5;
+    --color: #34483a;
 }
 
+.container.bad ion-item.color {
+    --background: #faf6f5;
+    --color: #59413f;
+}
+
+/*------------------------------------*/
+/*Checked*/
+.container.good ion-item.color.checked-item {
+    --background: #49664f;
+    --color: #ffffff;
+}
+
+.container.bad ion-item.color.checked-item {
+    --background: #454b48;
+    --color: #ffffff;
+}
+
+/*------------------------------------*/
 ion-checkbox .item-cover {
     display: none;
 }
@@ -79,11 +107,12 @@ ion-checkbox::part(label) {
     margin-inline: 0;
 }
 
-.container {
-    padding: 2rem;
+/*------------------------------------*/
+div .good {
     background-color: rgba(178, 236, 200, 100);
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
+}
+
+div .bad {
+    background-color: rgba(255, 193, 193, 100);
 }
 </style>
