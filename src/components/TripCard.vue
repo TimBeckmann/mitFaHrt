@@ -3,12 +3,9 @@ import { IonAccordion, IonAccordionGroup, IonItem, IonLabel, IonList } from '@io
 import { ref } from 'vue';
 import { Tables } from '@/utils/database.types';
 
+const trips = ref<Tables<'Trip'>[]>([]);
 
-type Trip = Tables<'Trip'>
-
-const trips = ref<Trip[]>([]);
-
-const defaultTrip: Trip = {
+const defaultTrip: Tables<'Trip'> = {
     id: 1,
     driver_id: "1",
     name: "Fahrt zur FH",
