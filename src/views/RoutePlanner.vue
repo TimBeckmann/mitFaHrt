@@ -1,45 +1,48 @@
 <script setup lang="ts">
 import RouteInputField from '@/components/RouteInputField.vue';
-import { IonButton } from '@ionic/vue';
+import { TablesInsert } from '@/utils/database.types';
+import { IonButton, IonIcon } from '@ionic/vue';
+import { addOutline } from 'ionicons/icons';
 import { ref } from 'vue';
 
-interface StopParameters {
-    ID : number,
-    Straße: string ;
-    Nr: string ;
-    Ort: string ;
-    PLZ: string ;
-    Datum: Date ;
-    Uhrzeit: string ;
-}
+const createDefaultStop = (): TablesInsert<'Stop'> => ({
+    trip_id: 1,
+    street: "Straße",
+    street_number: "Nr.",
+    city: "Ort",
+    zip_code: "PLZ",
+    stop_date: "2026-10-02",
+    stop_time: "13:00",
+    created_at: "2026-10-02"
+});
 
-const defaultStop: StopParameters = {
-    ID : 1,
-    Straße: "Straße",
-    Nr: "Nr.",
-    Ort: "Ort",
-    PLZ: "PLZ",
-    Datum: new Date(1990,7,4),
-    Uhrzeit: "13:00"
-};
+const start = ref<TablesInsert<'Stop'>>(createDefaultStop());
+const ziel = ref<TablesInsert<'Stop'>>(createDefaultStop());
+const stops = ref<TablesInsert<'Stop'>[]>([]);
 
-const numberOfAdditionalStops = ref<number>(0);
-
-const start: StopParameters = defaultStop;
-const ziel: StopParameters = defaultStop;
-
-const stops = ref(new Map<number,StopParameters>());
 
 function addStop(): void {
-    stops.value.set(numberOfAdditionalStops.value,defaultStop);
-    numberOfAdditionalStops.value += 1;
+    stops.value.push(createDefaultStop());
+    console.log(stops.value)
 }
 
 </script>
 <template>
-    <RouteInputField title="Start" :parameters="start" />
-    <IonButton @click="addStop()"> </IonButton>
-    <RouteInputField v-for="stop,key in stops" :key="key" v-bind:parameters="stop[1]" :title="'Zwischenstop '+stop[1].ID"></RouteInputField>
-    <RouteInputField title="Ziel" :parameters="ziel" />
+    <RouteInputField title="Start" v-model="start" />
+    <div class="add-stop-container">
+        <IonButton @click="addStop">
+            <IonIcon slot="start" :icon="addOutline" />
+            Zwischenstop hinzufügen
+        </IonButton>
+    </div>
+    <RouteInputField v-for="(stop, key) in stops" :key="key" v-model="stops[key]" :title="'Zwischenstop ' + (key + 1)">
+    </RouteInputField>
+    <RouteInputField title="Ziel" v-model="ziel" />
 </template>
-<style></style>
+<style>
+.add-stop-container {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+</style>

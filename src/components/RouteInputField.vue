@@ -1,27 +1,17 @@
 <script setup lang="ts">
+import { TablesInsert } from '@/utils/database.types';
 import { IonInput, IonItem, IonButton, IonTitle } from '@ionic/vue';
-import { PropType } from 'vue'
-
 
 defineProps({
     title: {
         type: String,
         default: 'Zwischenstop'
     },
-    parameters: {
-        type: Object as PropType<StopParameters>,
-        required: true
-    },
 })
 
-interface StopParameters {
-    Straße: string;
-    Nr: string;
-    Ort: string;
-    PLZ: string;
-    Datum: Date;
-    Uhrzeit: string;
-}
+const parameters = defineModel<TablesInsert<'Stop'>>({
+    required: true
+});
 
 </script>
 
@@ -31,27 +21,27 @@ interface StopParameters {
         <IonTitle class="full-width">{{ title }}</IonTitle>
 
         <IonItem>
-            <IonInput :v-model="parameters.Straße" :model-value="parameters.Straße"> </IonInput>
+            <IonInput v-model="parameters.street" > </IonInput>
         </IonItem>
         <IonItem>
-            <IonInput placeholder="Nr." :v-model="parameters.Nr" :model-value="parameters.Nr"> </IonInput>
+            <IonInput placeholder="Nr." v-model="parameters.street_number">
+            </IonInput>
         </IonItem>
 
         <IonItem>
-            <IonInput placeholder="Ort" :v-model="parameters.Ort" :model-value="parameters.Ort"> </IonInput>
+            <IonInput placeholder="Ort" v-model="parameters.city" > </IonInput>
         </IonItem>
         <IonItem>
-            <IonInput placeholder="PLZ" :v-model="parameters.PLZ" :model-value="parameters.PLZ"> </IonInput>
+            <IonInput placeholder="PLZ" v-model="parameters.zip_code" > </IonInput>
         </IonItem>
 
         <IonButton class="full-width"> Show on the map </IonButton>
 
         <IonItem>
-            <IonInput type="date" :v-model="parameters.Datum"
-                :model-value="parameters.Datum.toLocaleDateString('en-CA')"> </IonInput>
+            <IonInput type="date" v-model="parameters.stop_date" > </IonInput>
         </IonItem>
         <IonItem>
-            <IonInput type="time" class="time" :v-model="parameters.Uhrzeit" :model-value="parameters.Uhrzeit">
+            <IonInput type="time" class="time" v-model="parameters.stop_time" >
             </IonInput>
         </IonItem>
 
