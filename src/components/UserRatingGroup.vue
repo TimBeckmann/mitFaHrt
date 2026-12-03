@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { IonCheckbox, IonItem } from '@ionic/vue';
-import { ref } from 'vue';
+import { onMounted, ref } from 'vue';
+import { Tables } from '@/utils/database.types';
+import { supabase } from '@/utils/supabase';
 
 defineProps({
     color: {
@@ -9,48 +11,36 @@ defineProps({
     }
 })
 
-interface Rating {
-    id: number;
-    name: string;
-    is_good: boolean;
-}
-
-interface RatingForUser {
-    rated_user_id: number;
-    rating_user_id: number;
-    rating_id: number;
-    created_at: string;
-}
-
-const ratings = ref(new Map<number, Rating>([
-    [1, { id: 1, name: 'Rating 1', is_good: true }],
-    [2, { id: 2, name: 'Rating 2', is_good: false }],
-    [3, { id: 3, name: 'Rating 3', is_good: true }],
-    [4, { id: 4, name: 'Rating 4', is_good: false }],
-    [5, { id: 5, name: 'Rating 5', is_good: true }]
-]));
-
-const userRatings: RatingForUser[] = [
-    { rated_user_id: 1, rating_user_id: 1, rating_id: 1, created_at: '2023-01-01' },
-    { rated_user_id: 1, rating_user_id: 2, rating_id: 2, created_at: '2023-01-02' },
-    { rated_user_id: 1, rating_user_id: 3, rating_id: 3, created_at: '2023-01-03' }
-];
-
-
-
+const ratings = ref<Tables<'Ratings'>[]>([]);
+const userRatings = ref<Tables<'Rating_For_User'>[]>([]);
 const isRatingActive = ref<Record<number, boolean>>({});
 
+async function loadRatings() {
+    const { data, error } = await supabase
+        .from('Ratings')
+        .select('*');
+
+    if (error) {
+        console.error(error);
+        return;
+    }
+
+    ratings.value = data;
+}
+
+onMounted(loadRatings);
+
 ratings.value.forEach(rating => {
-    isRatingActive.value[rating.id] = userRatings.some(userRating =>
+    if (rating.id === undefined) return;
+    isRatingActive.value[rating.id] = userRatings.value.some(userRating =>
         userRating.rating_id == rating.id
     )
 });
-
 </script>
 
 <template>
     <div class="container" :class="color">
-        <IonItem v-for="value in ratings.values()" v-bind:key="value.id" class="color"
+        <IonItem v-for="value in ratings.values()" :key="value.id" class="color"
             :class="{ 'checked-item': isRatingActive[value.id] }">
             <IonCheckbox v-model="isRatingActive[value.id]" :value="isRatingActive[value.id]">
                 {{ value.name }}
@@ -71,12 +61,12 @@ ion-item {
 /*------------------------------------*/
 /*Unchecked*/
 .container.good ion-item.color {
-    --background: #f7f8f5;
+    --background: #f7f8f57c;
     --color: #34483a;
 }
 
 .container.bad ion-item.color {
-    --background: #faf6f5;
+    --background: #faf6f57c;
     --color: #59413f;
 }
 
