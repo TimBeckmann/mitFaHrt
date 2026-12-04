@@ -14,6 +14,7 @@ const defaultTrip: Tables<'Trip'> = {
     arrival: "13:00",
     destination: "Die FH",
     created_at: "2026-09-12",
+    carpool_id : 1
 }
 
 trips.value.push(defaultTrip);

@@ -21,7 +21,7 @@ const parameters = defineModel<TablesInsert<'Stop'>>({
         <IonTitle class="full-width">{{ title }}</IonTitle>
 
         <IonItem>
-            <IonInput v-model="parameters.street" > </IonInput>
+            <IonInput v-model="parameters.street"> </IonInput>
         </IonItem>
         <IonItem>
             <IonInput placeholder="Nr." v-model="parameters.street_number">
@@ -29,19 +29,19 @@ const parameters = defineModel<TablesInsert<'Stop'>>({
         </IonItem>
 
         <IonItem>
-            <IonInput placeholder="Ort" v-model="parameters.city" > </IonInput>
+            <IonInput placeholder="Ort" v-model="parameters.city"> </IonInput>
         </IonItem>
         <IonItem>
-            <IonInput placeholder="PLZ" v-model="parameters.zip_code" > </IonInput>
+            <IonInput placeholder="PLZ" v-model="parameters.zip_code"> </IonInput>
         </IonItem>
 
         <IonButton class="full-width"> Show on the map </IonButton>
 
         <IonItem>
-            <IonInput type="date" v-model="parameters.stop_date" > </IonInput>
+            <IonInput type="date" v-model="parameters.stop_date"> </IonInput>
         </IonItem>
         <IonItem>
-            <IonInput type="time" class="time" v-model="parameters.stop_time" >
+            <IonInput type="time" class="time" v-model="parameters.stop_time">
             </IonInput>
         </IonItem>
 

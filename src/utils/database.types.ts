@@ -14,6 +14,85 @@ export type Database = {
   }
   public: {
     Tables: {
+      Carpool: {
+        Row: {
+          created_at: string
+          id: number
+          name: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: number
+          name: string
+        }
+        Update: {
+          created_at?: string
+          id?: number
+          name?: string
+        }
+        Relationships: []
+      }
+      Carpool_Member: {
+        Row: {
+          carpool_id: number
+          created_at: string
+          id: number
+          member_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          carpool_id: number
+          created_at?: string
+          id?: number
+          member_id: string
+        }
+        Update: {
+          carpool_id?: number
+          created_at?: string
+          id?: number
+          member_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "Carpool_Member_carpool_id_fkey"
+            columns: ["carpool_id"]
+            isOneToOne: false
+            referencedRelation: "Carpool"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      Member_In_Trip: {
+        Row: {
+          created_at: string
+          id: number
+          member_id: string
+          trip_id: number
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: number
+          member_id: string
+          trip_id: number
+        }
+        Update: {
+          created_at?: string
+          id?: number
+          member_id?: string
+          trip_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "Member_In_Trip_trip_id_fkey"
+            columns: ["trip_id"]
+            isOneToOne: false
+            referencedRelation: "Trip"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       Rating_For_User: {
         Row: {
           created_at: string
@@ -114,6 +193,7 @@ export type Database = {
       Trip: {
         Row: {
           arrival: string
+          carpool_id: number
           created_at: string
           departure: string
           destination: string
@@ -125,6 +205,7 @@ export type Database = {
         ComputedFields: never
         Insert: {
           arrival: string
+          carpool_id: number
           created_at?: string
           departure: string
           destination: string
@@ -135,6 +216,7 @@ export type Database = {
         }
         Update: {
           arrival?: string
+          carpool_id?: number
           created_at?: string
           departure?: string
           destination?: string
@@ -143,7 +225,15 @@ export type Database = {
           name?: string
           trip_date?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "Trip_carpool_id_fkey"
+            columns: ["carpool_id"]
+            isOneToOne: false
+            referencedRelation: "Carpool"
+            referencedColumns: ["id"]
+          },
+        ]
       }
     }
     Views: {

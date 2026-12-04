@@ -23,7 +23,6 @@ const stops = ref<TablesInsert<'Stop'>[]>([]);
 
 function addStop(): void {
     stops.value.push(createDefaultStop());
-    console.log(stops.value)
 }
 
 </script>
