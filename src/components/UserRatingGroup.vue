@@ -1,34 +1,21 @@
 <script setup lang="ts">
 import { IonCheckbox, IonItem } from '@ionic/vue';
-import { onMounted, ref } from 'vue';
+import { computed, ref } from 'vue';
 import { Tables } from '@/utils/database.types';
-import { supabase } from '@/utils/supabase';
 
-defineProps({
-    color: {
-        type: String,
-        default: 'bad'
+const props = defineProps({
+    is_good: {
+        type: Boolean,
+        default: false
     }
-})
+});
 
-const ratings = ref<Tables<'Ratings'>[]>([]);
+const ratings = defineModel<Tables<'Ratings'>[]>({
+    required: true
+});
+
 const userRatings = ref<Tables<'Rating_For_User'>[]>([]);
 const isRatingActive = ref<Record<number, boolean>>({});
-
-async function loadRatings() {
-    const { data, error } = await supabase
-        .from('Ratings')
-        .select('*');
-
-    if (error) {
-        console.error(error);
-        return;
-    }
-
-    ratings.value = data;
-}
-
-onMounted(loadRatings);
 
 ratings.value.forEach(rating => {
     if (rating.id === undefined) return;
@@ -36,11 +23,17 @@ ratings.value.forEach(rating => {
         userRating.rating_id == rating.id
     )
 });
+
+const filteredRatings = computed(() =>
+    ratings.value.filter(rating =>
+        rating.is_good === props.is_good
+    )
+);
 </script>
 
 <template>
-    <div class="container" :class="color">
-        <IonItem v-for="value in ratings.values()" :key="value.id" class="color"
+    <div class="container" :class="is_good ? 'good' : 'bad'">
+        <IonItem v-for="value in filteredRatings" :key="value.id" class="color"
             :class="{ 'checked-item': isRatingActive[value.id] }">
             <IonCheckbox v-model="isRatingActive[value.id]" :value="isRatingActive[value.id]">
                 {{ value.name }}
