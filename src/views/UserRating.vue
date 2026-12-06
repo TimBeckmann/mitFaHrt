@@ -2,6 +2,7 @@
 import UserRatingGroup from '@/components/UserRatingGroup.vue';
 import { Tables } from '@/utils/database.types';
 import { supabase } from '@/utils/supabase';
+import { IonContent, IonPage } from '@ionic/vue';
 import { onMounted, ref } from 'vue';
 
 
@@ -24,8 +25,12 @@ onMounted(loadRatings);
 </script>
 
 <template>
-    <UserRatingGroup v-model="ratings" :is_good="true" />
-    <UserRatingGroup v-model="ratings" :is_good="false" />
+    <IonPage>
+        <IonContent>
+            <UserRatingGroup v-model="ratings" :is_good="true" />
+            <UserRatingGroup v-model="ratings" :is_good="false" />
+        </IonContent>
+    </IonPage>
 </template>
 
 <style></style>

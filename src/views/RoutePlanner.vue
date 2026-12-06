@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import RouteInputField from '@/components/RouteInputField.vue';
 import { TablesInsert } from '@/utils/database.types';
-import { IonButton, IonIcon } from '@ionic/vue';
+import { IonButton, IonContent, IonIcon, IonPage } from '@ionic/vue';
 import { addOutline } from 'ionicons/icons';
 import { ref } from 'vue';
 
@@ -27,16 +27,21 @@ function addStop(): void {
 
 </script>
 <template>
-    <RouteInputField title="Start" v-model="start" />
-    <div class="add-stop-container">
-        <IonButton @click="addStop">
-            <IonIcon slot="start" :icon="addOutline" />
-            Zwischenstop hinzufügen
-        </IonButton>
-    </div>
-    <RouteInputField v-for="(stop, key) in stops" :key="key" v-model="stops[key]" :title="'Zwischenstop ' + (key + 1)">
-    </RouteInputField>
-    <RouteInputField title="Ziel" v-model="ziel" />
+    <IonPage>
+        <IonContent>
+            <RouteInputField title="Start" v-model="start" />
+            <div class="add-stop-container">
+                <IonButton @click="addStop">
+                    <IonIcon slot="start" :icon="addOutline" />
+                    Zwischenstop hinzufügen
+                </IonButton>
+            </div>
+            <RouteInputField v-for="(stop, key) in stops" :key="key" v-model="stops[key]"
+                :title="'Zwischenstop ' + (key + 1)">
+            </RouteInputField>
+            <RouteInputField title="Ziel" v-model="ziel" />
+        </IonContent>
+    </IonPage>
 </template>
 <style>
 .add-stop-container {
