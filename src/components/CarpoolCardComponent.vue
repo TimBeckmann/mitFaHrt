@@ -8,7 +8,7 @@ const isOpen = ref(false);
 
 const props = defineProps({
     carpool: {
-        type: Object as PropType<TablesInsert<'Carpool'>>,
+        type: Object as PropType<TablesInsert<'carpools'>>,
         required: true
     },
 })

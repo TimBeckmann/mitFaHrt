@@ -1,3 +1,5 @@
+import type { Point } from "leaflet"
+
 export type Json =
   | string
   | number
@@ -14,223 +16,328 @@ export type Database = {
   }
   public: {
     Tables: {
-      Carpool: {
+      adresses: {
         Row: {
-          created_at: string
-          id: number
+          city: string
+          created_at: string | null
+          id: string
+          owner_id: string
+          street: string
+          street_number: string
+          zip_code: string
+        }
+        ComputedFields: never
+        Insert: {
+          city: string
+          created_at?: string | null
+          id?: string
+          owner_id: string
+          street: string
+          street_number: string
+          zip_code: string
+        }
+        Update: {
+          city?: string
+          created_at?: string | null
+          id?: string
+          owner_id?: string
+          street?: string
+          street_number?: string
+          zip_code?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "adresses_owner_id_fkey"
+            columns: ["owner_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      carpool_member: {
+        Row: {
+          carpool_id: string
+          created_at: string | null
+          id: string
+          member_id: string
+          role: Database["public"]["Enums"]["carpool_roles"] | null
+        }
+        ComputedFields: never
+        Insert: {
+          carpool_id: string
+          created_at?: string | null
+          id?: string
+          member_id: string
+          role?: Database["public"]["Enums"]["carpool_roles"] | null
+        }
+        Update: {
+          carpool_id?: string
+          created_at?: string | null
+          id?: string
+          member_id?: string
+          role?: Database["public"]["Enums"]["carpool_roles"] | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "carpool_member_carpool_id_fkey"
+            columns: ["carpool_id"]
+            isOneToOne: false
+            referencedRelation: "carpools"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "carpool_member_member_id_fkey"
+            columns: ["member_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      carpools: {
+        Row: {
+          created_at: string | null
+          id: string
           name: string
         }
         ComputedFields: never
         Insert: {
-          created_at?: string
-          id?: number
+          created_at?: string | null
+          id?: string
           name: string
         }
         Update: {
-          created_at?: string
-          id?: number
+          created_at?: string | null
+          id?: string
           name?: string
         }
         Relationships: []
       }
-      Carpool_Member: {
+      member_in_trip: {
         Row: {
-          carpool_id: number
-          created_at: string
-          id: number
+          created_at: string | null
+          id: string
           member_id: string
+          trip_id: string
         }
         ComputedFields: never
         Insert: {
-          carpool_id: number
-          created_at?: string
-          id?: number
+          created_at?: string | null
+          id?: string
           member_id: string
+          trip_id: string
         }
         Update: {
-          carpool_id?: number
-          created_at?: string
-          id?: number
+          created_at?: string | null
+          id?: string
           member_id?: string
+          trip_id?: string
         }
         Relationships: [
           {
-            foreignKeyName: "Carpool_Member_carpool_id_fkey"
-            columns: ["carpool_id"]
+            foreignKeyName: "member_in_trip_member_id_fkey"
+            columns: ["member_id"]
             isOneToOne: false
-            referencedRelation: "Carpool"
+            referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
-        ]
-      }
-      Member_In_Trip: {
-        Row: {
-          created_at: string
-          id: number
-          member_id: string
-          trip_id: number
-        }
-        ComputedFields: never
-        Insert: {
-          created_at?: string
-          id?: number
-          member_id: string
-          trip_id: number
-        }
-        Update: {
-          created_at?: string
-          id?: number
-          member_id?: string
-          trip_id?: number
-        }
-        Relationships: [
           {
-            foreignKeyName: "Member_In_Trip_trip_id_fkey"
+            foreignKeyName: "member_in_trip_trip_id_fkey"
             columns: ["trip_id"]
             isOneToOne: false
-            referencedRelation: "Trip"
+            referencedRelation: "trips"
             referencedColumns: ["id"]
           },
         ]
       }
-      Rating_For_User: {
+      profiles: {
         Row: {
-          created_at: string
-          id: number
-          rated_user_id: string
-          rating_id: number
-          rating_user_id: string
+          created_at: string | null
+          desplay_name: string
+          id: string
         }
         ComputedFields: never
         Insert: {
-          created_at?: string
-          id?: number
-          rated_user_id: string
-          rating_id: number
-          rating_user_id: string
+          created_at?: string | null
+          desplay_name: string
+          id: string
         }
         Update: {
-          created_at?: string
-          id?: number
-          rated_user_id?: string
-          rating_id?: number
-          rating_user_id?: string
+          created_at?: string | null
+          desplay_name?: string
+          id?: string
         }
-        Relationships: [
-          {
-            foreignKeyName: "Rating_For_User_rating_id_fkey"
-            columns: ["rating_id"]
-            isOneToOne: false
-            referencedRelation: "Ratings"
-            referencedColumns: ["id"]
-          },
-        ]
+        Relationships: []
       }
-      Ratings: {
+      ratings: {
         Row: {
-          id: number
+          created_at: string | null
+          id: string
           is_good: boolean
           name: string
         }
         ComputedFields: never
         Insert: {
-          id?: number
+          created_at?: string | null
+          id?: string
           is_good: boolean
           name: string
         }
         Update: {
-          id?: number
+          created_at?: string | null
+          id?: string
           is_good?: boolean
           name?: string
         }
         Relationships: []
       }
-      Stop: {
+      ratings_for_profile: {
+        Row: {
+          created_at: string | null
+          id: string
+          rated_profile_id: string
+          rating_id: string
+          rating_profile_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string | null
+          id?: string
+          rated_profile_id: string
+          rating_id: string
+          rating_profile_id: string
+        }
+        Update: {
+          created_at?: string | null
+          id?: string
+          rated_profile_id?: string
+          rating_id?: string
+          rating_profile_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ratings_for_profile_rated_profile_id_fkey"
+            columns: ["rated_profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ratings_for_profile_rating_id_fkey"
+            columns: ["rating_id"]
+            isOneToOne: false
+            referencedRelation: "ratings"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ratings_for_profile_rating_profile_id_fkey"
+            columns: ["rating_profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      stops: {
         Row: {
           city: string
-          created_at: string
-          id: number
+          created_at: string | null
+          geometric_location?: Point
+          id: string
+          pin_location?: unknown
+          placement: Database["public"]["Enums"]["stop_placement"]
           stop_date: string
           stop_time: string
           street: string
           street_number: string
-          trip_id: number
+          trip_id: string
           zip_code: string
         }
         ComputedFields: never
         Insert: {
           city: string
-          created_at?: string
-          id?: number
+          created_at?: string | null
+          geometric_location?: Point
+          id?: string
+          pin_location?: unknown
+          placement: Database["public"]["Enums"]["stop_placement"]
           stop_date: string
           stop_time: string
           street: string
           street_number: string
-          trip_id: number
+          trip_id: string
           zip_code: string
         }
         Update: {
           city?: string
-          created_at?: string
-          id?: number
+          created_at?: string | null
+          geometric_location?: Point
+          id?: string
+          pin_location?: unknown
+          placement?: Database["public"]["Enums"]["stop_placement"]
           stop_date?: string
           stop_time?: string
           street?: string
           street_number?: string
-          trip_id?: number
+          trip_id?: string
           zip_code?: string
         }
         Relationships: [
           {
-            foreignKeyName: "Stop_trip_id_fkey"
+            foreignKeyName: "stops_trip_id_fkey"
             columns: ["trip_id"]
             isOneToOne: false
-            referencedRelation: "Trip"
+            referencedRelation: "trips"
             referencedColumns: ["id"]
           },
         ]
       }
-      Trip: {
+      trips: {
         Row: {
           arrival: string
-          carpool_id: number
-          created_at: string
+          carpool_id: string
+          created_at: string | null
           departure: string
-          destination: string
           driver_id: string
-          id: number
+          id: string
           name: string
           trip_date: string
         }
         ComputedFields: never
         Insert: {
           arrival: string
-          carpool_id: number
-          created_at?: string
+          carpool_id: string
+          created_at?: string | null
           departure: string
-          destination: string
           driver_id: string
-          id?: number
+          id?: string
           name: string
           trip_date: string
         }
         Update: {
           arrival?: string
-          carpool_id?: number
-          created_at?: string
+          carpool_id?: string
+          created_at?: string | null
           departure?: string
-          destination?: string
           driver_id?: string
-          id?: number
+          id?: string
           name?: string
           trip_date?: string
         }
         Relationships: [
           {
-            foreignKeyName: "Trip_carpool_id_fkey"
+            foreignKeyName: "trips_carpool_id_fkey"
             columns: ["carpool_id"]
             isOneToOne: false
-            referencedRelation: "Carpool"
+            referencedRelation: "carpools"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "trips_driver_id_fkey"
+            columns: ["driver_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
         ]
@@ -243,7 +350,8 @@ export type Database = {
       [_ in never]: never
     }
     Enums: {
-      [_ in never]: never
+      carpool_roles: "owner" | "admin" | "member" | "invitee"
+      stop_placement: "start" | "intermediate_stop" | "destination"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -370,6 +478,9 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      carpool_roles: ["owner", "admin", "member", "invitee"],
+      stop_placement: ["start", "intermediate_stop", "destination"],
+    },
   },
 } as const

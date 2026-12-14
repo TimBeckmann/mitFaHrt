@@ -11,8 +11,8 @@ const routes: RouteRecordRaw[] = [
     component: () => import('@/views/TabsPage.vue'),
     children: [
       {
-        path:'',
-        redirect : '/tabs/home'
+        path: '',
+        redirect: '/tabs/home'
       },
       {
         path: 'home',
@@ -24,7 +24,7 @@ const routes: RouteRecordRaw[] = [
       },
       {
         path: 'settings',
-        component: () => import('@/views/UserRating.vue')
+        component: () => import('@/views/CarpoolListView.vue')
       },
     ]
   },

@@ -5,20 +5,21 @@ import { IonButton, IonContent, IonIcon, IonPage } from '@ionic/vue';
 import { addOutline } from 'ionicons/icons';
 import { ref } from 'vue';
 
-const createDefaultStop = (): TablesInsert<'Stop'> => ({
-    trip_id: 1,
+const createDefaultStop = (): TablesInsert<'stops'> => ({
+    trip_id: "1",
     street: "Straße",
     street_number: "Nr.",
     city: "Ort",
     zip_code: "PLZ",
     stop_date: "2026-10-02",
     stop_time: "13:00",
-    created_at: "2026-10-02"
+    created_at: "2026-10-02",
+    placement : "intermediate_stop",
 });
 
-const start = ref<TablesInsert<'Stop'>>(createDefaultStop());
-const ziel = ref<TablesInsert<'Stop'>>(createDefaultStop());
-const stops = ref<TablesInsert<'Stop'>[]>([]);
+const start = ref<TablesInsert<'stops'>>(createDefaultStop());
+const ziel = ref<TablesInsert<'stops'>>(createDefaultStop());
+const stops = ref<TablesInsert<'stops'>[]>([]);
 
 
 function addStop(): void {

@@ -6,11 +6,11 @@ import { IonContent, IonPage } from '@ionic/vue';
 import { onMounted, ref } from 'vue';
 
 
-const ratings = ref<Tables<'Ratings'>[]>([]);
+const ratings = ref<Tables<'ratings'>[]>([]);
 
 async function loadRatings() {
     const { data, error } = await supabase
-        .from('Ratings')
+        .from('ratings')
         .select('*');
 
     if (error) {

@@ -6,19 +6,19 @@ import { Tables } from '@/utils/database.types';
 const props = defineProps({
     is_good: {
         type: Boolean,
-        default: false
+        default: false,
+        required: true
     }
 });
 
-const ratings = defineModel<Tables<'Ratings'>[]>({
+const ratings = defineModel<Tables<'ratings'>[]>({
     required: true
 });
 
-const userRatings = ref<Tables<'Rating_For_User'>[]>([]);
-const isRatingActive = ref<Record<number, boolean>>({});
+const userRatings = ref<Tables<'ratings_for_profile'>[]>([]);
+const isRatingActive = ref<Record<string, boolean>>({});
 
 ratings.value.forEach(rating => {
-    if (rating.id === undefined) return;
     isRatingActive.value[rating.id] = userRatings.value.some(userRating =>
         userRating.rating_id == rating.id
     )

@@ -9,7 +9,7 @@ import { IonLabel, IonPage, IonRouterOutlet, IonTabBar, IonTabButton, IonTabs } 
         <IonTabs>
             <IonRouterOutlet></IonRouterOutlet>
             <IonTabBar slot="bottom">
-                
+
                 <IonTabButton tab="home" href="/tabs/home">
                     <IonLabel>
                         Home

@@ -9,7 +9,7 @@ defineProps({
     },
 })
 
-const parameters = defineModel<TablesInsert<'Stop'>>({
+const parameters = defineModel<TablesInsert<'stops'>>({
     required: true
 });
 
@@ -41,7 +41,7 @@ const parameters = defineModel<TablesInsert<'Stop'>>({
             <IonInput type="date" v-model="parameters.stop_date"> </IonInput>
         </IonItem>
         <IonItem>
-            <IonInput type="time" class="time" v-model="parameters.stop_time">
+            <IonInput type="time"  v-model="parameters.stop_time">
             </IonInput>
         </IonItem>
 

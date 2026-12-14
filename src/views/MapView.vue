@@ -1,5 +1,5 @@
-<script setup lang="ts"> 
-import { IonContent, IonPage, onIonViewDidEnter} from '@ionic/vue';
+<script setup lang="ts">
+import { IonContent, IonPage, onIonViewDidEnter } from '@ionic/vue';
 import L from 'leaflet';
 import { onBeforeUnmount, onMounted } from 'vue';
 let map: L.Map | null = null;
@@ -13,7 +13,7 @@ onMounted(() => {
 });
 
 onIonViewDidEnter(() => {
-    map?.invalidateSize();
+  map?.invalidateSize();
 });
 
 onBeforeUnmount(() => {
@@ -21,11 +21,11 @@ onBeforeUnmount(() => {
 });
 </script>
 <template>
-    <IonPage>
-        <IonContent :fullscreen="true">
-            <div id="map"></div>
-        </IonContent>
-    </IonPage>
+  <IonPage>
+    <IonContent :fullscreen="true">
+      <div id="map"></div>
+    </IonContent>
+  </IonPage>
 </template>
 
 <style>

@@ -3,18 +3,17 @@ import { IonAccordion, IonAccordionGroup, IonItem, IonLabel, IonList } from '@io
 import { ref } from 'vue';
 import { Tables } from '@/utils/database.types';
 
-const trips = ref<Tables<'Trip'>[]>([]);
+const trips = ref<Tables<'trips'>[]>([]);
 
-const defaultTrip: Tables<'Trip'> = {
-    id: 1,
+const defaultTrip: Tables<'trips'> = {
+    id: "1",
     driver_id: "1",
     name: "Fahrt zur FH",
     trip_date: "2026-09-12",
     departure: "12:00",
     arrival: "13:00",
-    destination: "Die FH",
     created_at: "2026-09-12",
-    carpool_id : 1
+    carpool_id: "1"
 }
 
 trips.value.push(defaultTrip);
@@ -56,7 +55,7 @@ trips.value.push(defaultTrip);
                         <IonLabel>Ziel</IonLabel>
                     </IonItem>
                     <IonItem>
-                        <IonLabel>{{ trip.destination }}</IonLabel>
+                        <IonLabel>TBA</IonLabel>
                     </IonItem>
                 </IonList>
             </div>
