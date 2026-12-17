@@ -1,5 +1,8 @@
 import { IonicVue } from "@ionic/vue";
+import { createPinia } from "pinia";
 import { createApp } from "vue";
+
+
 
 import App from "./App.vue";
 import router from "./router";
@@ -37,7 +40,10 @@ import "./theme/variables.css";
 
 import "./assets/styles/global.css";
 
+
+const pinia = createPinia();
 const app = createApp(App).use(IonicVue).use(router);
+app.use(pinia);
 
 router.isReady().then(() => {
    app.mount("#app");
