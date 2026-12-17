@@ -24,7 +24,7 @@ const routes: RouteRecordRaw[] = [
          },
          {
             path: "settings",
-            component: () => import("@/views/RegistrationFormView.vue"),
+            component: () => import("@/views/LoginFormView.vue"),
          },
       ],
    },

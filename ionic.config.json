@@ -1,7 +1,7 @@
 {
-  "name": "mitFaHrt",
-  "integrations": {
-    "capacitor": {}
-  },
-  "type": "vue-vite"
+   "name": "mitFaHrt",
+   "integrations": {
+      "capacitor": {}
+   },
+   "type": "vue-vite"
 }
