@@ -1,23 +1,38 @@
-import { createRouter, createWebHistory } from '@ionic/vue-router';
-import type { RouteRecordRaw } from 'vue-router';
-
-import HomePage from '../views/HomePage.vue';
+import { createRouter, createWebHistory } from "@ionic/vue-router";
+import type { RouteRecordRaw } from "vue-router";
 
 const routes: RouteRecordRaw[] = [
-  {
-    path: '/',
-    redirect: '/home',
-  },
-  {
-    path: '/home',
-    name: 'Home',
-    component: HomePage,
-  },
+   {
+      path: "/",
+      redirect: "/tabs/home",
+   },
+   {
+      path: "/tabs/",
+      component: () => import("@/views/TabsPageView.vue"),
+      children: [
+         {
+            path: "",
+            redirect: "/tabs/home",
+         },
+         {
+            path: "home",
+            component: () => import("@/views/RoutePlannerView.vue"),
+         },
+         {
+            path: "map",
+            component: () => import("@/views/MapView.vue"),
+         },
+         {
+            path: "settings",
+            component: () => import("@/views/LoginFormView.vue"),
+         },
+      ],
+   },
 ];
 
 const router = createRouter({
-  history: createWebHistory(import.meta.env.BASE_URL),
-  routes,
+   history: createWebHistory(import.meta.env.BASE_URL),
+   routes,
 });
 
 export default router;
