@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { registerUser } from "@/utils/registerUser";
+import { validateForm } from "@/utils/validation";
 import {
    IonContent,
    IonPage,
@@ -10,28 +11,34 @@ import {
 } from "@ionic/vue";
 import { ref } from "vue";
 
-const EMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-const MAX_EMAIL_LENGTH = 254;
-
 const email = ref("");
-const display_name = ref("");
+const displayName = ref("");
 const password = ref("");
 const passwordRepeat = ref("");
 
 const emailValid = ref<boolean>();
-const display_nameValid = ref<boolean>();
-const passwordValid = ref<boolean>();
+const displayNameValid = ref<boolean>();
+const passwordsValid = ref<boolean>();
 
 const isOpen = ref(false);
 const alertButtons = ["Close"];
 const alertMessage = ref("");
 
 function register() {
-   if (!validateForm()) {
+   const results = validateForm(
+      displayName.value,
+      email.value,
+      password.value,
+      passwordRepeat.value,
+   );
+   if (!results.isFormValid) {
+      emailValid.value = results.isEmailValid;
+      displayNameValid.value = results.isDisplayNameValid;
+      passwordsValid.value = results.arePasswordsValid;
       return;
    }
 
-   registerUser(email.value, password.value, display_name.value).catch((error) => {
+   registerUser(email.value, password.value, displayName.value).catch((error) => {
       setOpen(true);
       alertMessage.value = error.message;
    });
@@ -40,58 +47,6 @@ function register() {
 const setOpen = (state: boolean) => {
    isOpen.value = state;
 };
-
-function validateForm(): boolean {
-   let isValid: boolean = true;
-   if (!validateDisplayName()) {
-      isValid = false;
-   }
-   if (!validatePasswords()) {
-      isValid = false;
-   }
-   if (!validateEmail()) {
-      isValid = false;
-   }
-   return isValid;
-}
-
-function validateEmail(): boolean {
-   if (!email.value || email.value.length > MAX_EMAIL_LENGTH) {
-      emailValid.value = false;
-      return false;
-   }
-   if (EMAIL_REGEX.test(email.value.trim())) {
-      emailValid.value = true;
-      return true;
-   } else {
-      emailValid.value = false;
-      return false;
-   }
-}
-
-function validateDisplayName(): boolean {
-   if (display_name.value.trim().length > 4) {
-      display_nameValid.value = true;
-      return true;
-   } else {
-      display_nameValid.value = false;
-      return false;
-   }
-}
-
-function validatePasswords(): boolean {
-   if (password.value.length < 6 || passwordRepeat.value.length < 6) {
-      passwordValid.value = false;
-      return false;
-   }
-   if (password.value === passwordRepeat.value) {
-      passwordValid.value = true;
-      return true;
-   } else {
-      passwordValid.value = false;
-      return false;
-   }
-}
 </script>
 
 <template>
@@ -101,13 +56,13 @@ function validatePasswords(): boolean {
             <form id="registerForm">
                <IonInput
                   :class="{
-                     'ion-valid': display_nameValid == true,
-                     'ion-invalid': display_nameValid == false,
-                     'ion-touched': display_nameValid == false,
+                     'ion-valid': displayNameValid == true,
+                     'ion-invalid': displayNameValid == false,
+                     'ion-touched': displayNameValid == false,
                   }"
                   type="text"
                   placeholder="Display Name"
-                  v-model="display_name"
+                  v-model="displayName"
                   error-text="Display name needs to longer the 4 characters"
                >
                </IonInput>
@@ -133,9 +88,9 @@ function validatePasswords(): boolean {
                </IonInput>
                <IonInput
                   :class="{
-                     'ion-valid': passwordValid == true,
-                     'ion-invalid': passwordValid == false,
-                     'ion-touched': passwordValid == false,
+                     'ion-valid': passwordsValid == true,
+                     'ion-invalid': passwordsValid == false,
+                     'ion-touched': passwordsValid == false,
                   }"
                   type="password"
                   placeholder="Password again"

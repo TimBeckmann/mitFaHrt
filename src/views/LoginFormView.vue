@@ -1,26 +1,63 @@
 <script setup lang="ts">
-import { IonPage, IonContent, IonInput, IonInputPasswordToggle, IonButton } from "@ionic/vue";
-</script>
+import { login } from "@/utils/loginUser";
+import { validateEmail, validatePassword } from "@/utils/validation";
+import {
+   IonPage,
+   IonContent,
+   IonInput,
+   IonInputPasswordToggle,
+   IonButton,
+   IonText,
+   IonIcon,
+} from "@ionic/vue";
+import { warning } from "ionicons/icons";
+import { ref } from "vue";
 
-<script setup lang="ts"></script>
+const password = ref("");
+const email = ref("");
+const showText = ref(false);
+
+function handleLogin() {
+   if (validatePassword(password.value)) {
+      showText.value = true;
+      return;
+   }
+   if (validateEmail(email.value)) {
+      showText.value = true;
+      return;
+   }
+
+   login(email.value, password.value).catch(() => {
+      showText.value = true;
+   });
+}
+</script>
 
 <template>
    <IonPage>
       <IonContent>
          <div id="loginContainer">
             <form id="loginForm">
+               <IonText
+                  color="warning"
+                  v-if="showText"
+               >
+                  <IonIcon :icon="warning"></IonIcon> Invalid email or password!
+               </IonText>
                <IonInput
+                  v-model="email"
                   type="email"
                   placeholder="E-Mail"
                >
                </IonInput>
                <IonInput
+                  v-model="password"
                   type="password"
                   placeholder="Password"
                >
                   <IonInputPasswordToggle slot="end"></IonInputPasswordToggle>
                </IonInput>
-               <IonButton> Login </IonButton>
+               <IonButton @click="handleLogin()"> Login </IonButton>
             </form>
          </div>
       </IonContent>

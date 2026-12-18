@@ -10,8 +10,7 @@ export async function registerUser(email: string, password: string, display_name
             }
         }
     });
-    console.error(error)
     if (error != null) {
-        throw new Error(error.message);
+        throw error;
     }
 }

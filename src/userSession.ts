@@ -1,4 +1,3 @@
-
 import type { Session } from '@supabase/supabase-js'
 import { defineStore } from 'pinia'
 
