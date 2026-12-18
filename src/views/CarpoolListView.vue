@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import CarpoolCardComponent from "@/components/CarpoolCardComponent.vue";
-import { TablesInsert } from "@/utils/database.types";
+import { createNewCarpool, getCarpools } from "@/utils/carpool";
+import { Tables } from "@/utils/database.types";
 import {
    IonButton,
    IonButtons,
@@ -17,12 +18,23 @@ import {
    IonFabButton,
 } from "@ionic/vue";
 import { add } from "ionicons/icons";
-import { computed, ref } from "vue";
+import { computed, onMounted, ref } from "vue";
 
 const modal = ref();
 const search = ref("");
 const input = ref();
-const carpools = ref<TablesInsert<"carpools">[]>([]);
+const newCarpoolName = ref("");
+const carpools = ref<Tables<"carpools">[]>([]);
+
+onMounted(() => {
+   getCarpools()
+      .then((data) => {
+         carpools.value = data;
+      })
+      .catch((error) => {
+         console.error(error);
+      });
+});
 
 const cancel = () => modal.value.$el.dismiss(null, "cancel");
 
@@ -35,11 +47,9 @@ const confirm = () => {
       return;
    }
    modal.value.$el.dismiss(name, "confirm");
-   const newCarpool: TablesInsert<"carpools"> = {
-      name: name,
-   };
-   carpools.value.push(newCarpool);
-   console.log(newCarpool);
+   createNewCarpool(newCarpoolName.value).catch((error) => {
+      console.error(error);
+   });
 };
 
 const filterdCarpools = computed(() => {
@@ -84,6 +94,7 @@ const filterdCarpools = computed(() => {
                   <IonInput
                      label="Enter the carpool name"
                      label-placement="stacked"
+                     v-model="newCarpoolName"
                      ref="input"
                      type="text"
                      placeholder="New Carpool Name"

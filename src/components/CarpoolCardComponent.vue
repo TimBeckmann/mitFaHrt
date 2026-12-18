@@ -1,14 +1,15 @@
 <script setup lang="ts">
-import { TablesInsert } from "@/utils/database.types";
+import { Tables } from "@/utils/database.types";
 import { IonActionSheet, IonFabButton, IonIcon, IonLabel } from "@ionic/vue";
 import { PropType, ref } from "vue";
 import { cog } from "ionicons/icons";
+import { deleteCarpool } from "@/utils/carpool";
 
 const isOpen = ref(false);
 
 const props = defineProps({
    carpool: {
-      type: Object as PropType<TablesInsert<"carpools">>,
+      type: Object as PropType<Tables<"carpools">>,
       required: true,
    },
 });
@@ -21,22 +22,22 @@ const actionSheetButtons = [
    {
       text: "Delete",
       role: "destructive",
-      data: {
-         action: "delete",
+      handler: () => {
+         deleteCarpool(props.carpool.id)
+            .catch((error) => {
+               console.error(error);
+            });
       },
    },
    {
       text: "Share",
-      data: {
-         action: "share",
-      },
+   },
+   {
+      text: "Edit",
    },
    {
       text: "Cancel",
       role: "cancel",
-      data: {
-         action: "cancel",
-      },
    },
 ];
 
