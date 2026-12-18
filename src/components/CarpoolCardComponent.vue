@@ -23,10 +23,9 @@ const actionSheetButtons = [
       text: "Delete",
       role: "destructive",
       handler: () => {
-         deleteCarpool(props.carpool.id)
-            .catch((error) => {
-               console.error(error);
-            });
+         deleteCarpool(props.carpool.id).catch((error) => {
+            console.error(error);
+         });
       },
    },
    {

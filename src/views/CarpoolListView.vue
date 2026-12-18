@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import CarpoolCardComponent from "@/components/CarpoolCardComponent.vue";
-import { createNewCarpool, getCarpools } from "@/utils/carpool";
-import { Tables } from "@/utils/database.types";
+import { getCarpoolStore } from "@/stores/carpoolStore";
+import { createNewCarpool } from "@/utils/carpool";
 import {
    IonButton,
    IonButtons,
@@ -18,22 +18,21 @@ import {
    IonFabButton,
 } from "@ionic/vue";
 import { add } from "ionicons/icons";
-import { computed, onMounted, ref } from "vue";
+import { computed, onMounted, onUnmounted, ref } from "vue";
 
 const modal = ref();
 const search = ref("");
 const input = ref();
 const newCarpoolName = ref("");
-const carpools = ref<Tables<"carpools">[]>([]);
+const carpoolStore = getCarpoolStore();
 
-onMounted(() => {
-   getCarpools()
-      .then((data) => {
-         carpools.value = data;
-      })
-      .catch((error) => {
-         console.error(error);
-      });
+onMounted(async () => {
+   await carpoolStore.getCarpools();
+   carpoolStore.subscribeToCarpools();
+});
+
+onUnmounted(() => {
+   carpoolStore.unsubscribeFromCarpool();
 });
 
 const cancel = () => modal.value.$el.dismiss(null, "cancel");
@@ -54,7 +53,7 @@ const confirm = () => {
 
 const filterdCarpools = computed(() => {
    const query = search.value.toLowerCase();
-   return carpools.value.filter((carpool) => carpool.name.toLowerCase().includes(query));
+   return carpoolStore.carpools.filter((carpool) => carpool.name.toLowerCase().includes(query));
 });
 </script>
 
