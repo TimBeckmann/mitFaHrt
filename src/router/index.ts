@@ -16,7 +16,7 @@ const routes: RouteRecordRaw[] = [
          },
          {
             path: "home",
-            component: () => import("@/views/RoutePlannerView.vue"),
+            component: () => import("@/views/LoginFormView.vue"),
          },
          {
             path: "map",
@@ -24,7 +24,7 @@ const routes: RouteRecordRaw[] = [
          },
          {
             path: "settings",
-            component: () => import("@/views/LoginFormView.vue"),
+            component: () => import("@/views/CarpoolListView.vue"),
          },
       ],
    },

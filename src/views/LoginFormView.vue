@@ -18,11 +18,11 @@ const email = ref("");
 const showText = ref(false);
 
 function handleLogin() {
-   if (validatePassword(password.value)) {
+   if (!validatePassword(password.value)) {
       showText.value = true;
       return;
    }
-   if (validateEmail(email.value)) {
+   if (!validateEmail(email.value)) {
       showText.value = true;
       return;
    }
