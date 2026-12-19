@@ -32,6 +32,23 @@ export const getCarpoolStore = defineStore('carpools', () => {
                     carpools.value.push(newCarpool);
                 }
             }
+            ).on('postgres_changes', {
+                event: 'UPDATE',
+                schema: 'public',
+                table: 'carpools'
+            }, (payload) => {
+                const updatedCarpool = payload.new as Tables<'carpools'>
+                carpools.value = carpools.value.map(carpool =>
+                    carpool.id === updatedCarpool.id ? updatedCarpool : carpool)
+            }
+            ).on('postgres_changes', {
+                event: 'DELETE',
+                schema: 'public',
+                table: 'carpools'
+            }, (payload) => {
+                const oldCarpool = payload.old as Tables<'carpools'>
+                carpools.value = carpools.value.filter(carpool => carpool.id != oldCarpool.id);
+            }
             ).subscribe();
     }
 
